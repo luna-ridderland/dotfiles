@@ -4,7 +4,7 @@ PREV_ID=$(echo "$PREV_INFO" | jq -r '.id')
 PREV_MON=$(echo "$PREV_INFO" | jq -r '.monitor')
 
 # Switch
-hyprctl dispatch workspace "$1"
+hyprctl dispatch "hl.dsp.focus({workspace = "$1"})"
 
 # Get current workspace info
 CURR_INFO=$(hyprctl activeworkspace -j)
@@ -21,7 +21,7 @@ echo "Current  workspace: $CURR_ID on $CURR_MON"
 #    ANIM_DIR="left"
 #fi
 
-swww img \
+awww img \
     --transition-fps 180 \
     --transition-duration 0.15 \
     --outputs "$CURR_MON" \
